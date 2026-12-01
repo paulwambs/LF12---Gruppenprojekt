@@ -1,0 +1,2 @@
+# Hochgeladene PDFs nie direkt ausliefern – Abruf nur über anhang.php (mit Rechteprüfung)
+Require all denied

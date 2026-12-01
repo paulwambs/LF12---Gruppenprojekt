@@ -17,17 +17,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user['password_hash'])) {
-        session_regenerate_id(true);
-        $_SESSION['user'] = [
-            'id'           => (int)$user['id'],
-            'username'     => $user['username'],
-            'display_name' => $user['display_name'],
-            'role'         => $user['role'],
-            'abteilung_id' => $user['abteilung_id'] !== null ? (int)$user['abteilung_id'] : null,
-        ];
-        redirect('index.php');
+        if (!$user['aktiv']) {
+            $error = 'Dieses Konto ist gesperrt. Bitte wende dich an die Verwaltung.';
+        } else {
+            session_regenerate_id(true);
+            // Nur die ID merken – alle weiteren Daten lädt current_user() bei jedem Aufruf frisch
+            $_SESSION['user'] = ['id' => (int)$user['id']];
+            redirect($user['role'] === 'Admin' ? 'admin.php' : 'index.php');
+        }
+    } else {
+        $error = 'Benutzername oder Passwort ist falsch.';
     }
-    $error = 'Benutzername oder Passwort ist falsch.';
 }
 
 $u = null;

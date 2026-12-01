@@ -1,1 +1,5 @@
 config.php
+
+# Hochgeladene Antrags-PDFs (personenbezogene Daten) - nur die Schutzdatei behalten
+uploads/*
+!uploads/.htaccess
